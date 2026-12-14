@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<!-- GENERATED from content/weeks/week1.md — edit the .md and rerun ./generate.py; do not hand-edit. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 · Records, not crimes — 02806</title>
+<meta name="description" content="Where a police record comes from, the anatomy of a chart, and the honest chart. The first week of 02806, spring 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script data-goatcounter="https://suneman.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="brand" href="../index.html">02806</a>
+  <a href="../index.html#weeks">Weeks</a>
+  <a href="../index.html#overview">Overview</a>
+  <a href="../index.html#tests">Tests</a>
+  <a href="../data/">Data</a>
+</nav>
+
+<nav class="page-toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  <ol>
+    <li><a href="#before-the-session">Before the session</a></li>
+    <li><a href="#records">a · Where a row comes from</a></li>
+    <li><a href="#anatomy">b · The anatomy of a chart</a></li>
+    <li><a href="#honest">c · The honest chart</a></li>
+    <li><a href="#check">Check your Labs</a></li>
+    <li><a href="#portfolio">Portfolio post 1</a></li>
+    <li><a href="#essentials">Essentials</a></li>
+    <li><a href="#sources">Sources</a></li>
+    <li><a href="#further">Extra for the curious</a></li>
+  </ol>
+</nav>
+
+<main class="wrap">
+
+  <h1>Week 1 · Records, not crimes</h1>
+
+  <h2 id="before-the-session">Before the session</h2>
+
+  <p>The session opens at 9:00 with the course in ten minutes, groups, and the one idea of the day. Then you work through this page top to bottom with your group, with me and the teaching assistants in the room. Bring a laptop with Python and pandas, an agentic coding tool you have logged into, and a GitHub account.</p>
+
+  <p>One dataset all term: the San Francisco Police Department's incident reports. Download the 2018-to-present file from the <a href="../data/">data page</a> before you start on topic (a).</p>
+
+  <h2 id="records">a · Where a row comes from</h2>
+
+  <div class="video-pending"><p class="box-title">Video</p><p>Where a row comes from — to be recorded. The notes below cover the same ground.</p></div>
+
+  <p>This course runs on one dataset for thirteen weeks: the San Francisco Police Department's incident reports, as the city publishes them on its open-data portal. The file we use this week has 1,000,310 rows for the years 2018 to 2025. It is tempting to call that a million crimes. It is a million <strong>records</strong>, and the difference is the subject of this first topic.</p>
+
+  <h3>Four decisions between an event and a row</h3>
+
+  <p>Between something happening in the city and a row appearing in your DataFrame there are at least four human decisions.</p>
+
+  <ol>
+    <li><strong>Reported.</strong> Somebody decides to tell the police, or an officer happens to see it. Most thefts never pass this step.</li>
+    <li><strong>Recorded.</strong> An officer decides a report is warranted and writes it. In San Francisco about one report in five is filed online by the person reporting, with no officer involved.</li>
+    <li><strong>Coded.</strong> The report is assigned one or more incident codes from a fixed list, and each code becomes a row. One incident can be two, three or four rows.</li>
+    <li><strong>Published.</strong> The city exports the rows to the portal, later, and keeps updating them as reports change.</li>
+  </ol>
+
+  <p>Each step can change the count with nothing changing in the world. The dataset is the output of this process, and every chart in this course is a chart of the process as much as of the city.</p>
+
+  <h3>Rows are not incidents</h3>
+
+  <table class="plain">
+    <tr><th>2018–2025, the 2018-to-present file</th><th></th></tr>
+    <tr><td>Rows</td><td>1,000,310</td></tr>
+    <tr><td>Distinct incidents</td><td>832,837</td></tr>
+    <tr><td>Incidents that are a single row</td><td>70%</td></tr>
+    <tr><td>Rows that belong to a multi-row incident</td><td>30%</td></tr>
+    <tr><td>Rows filed online by the reporting person</td><td>20%</td></tr>
+    <tr><td>Rows reported on the day of the incident</td><td>62%</td></tr>
+    <tr><td>Rows reported more than 30 days after</td><td>5%</td></tr>
+  </table>
+
+  <p>So the unit of a row is <strong>one incident code on one report</strong>. When you count rows per year you are counting codes, not incidents and not crimes. Which count is the right one depends on the question, and the dataset's own documentation says which columns identify an incident (<code>Incident ID</code>) and a report (<code>Incident Number</code>). Read it once.</p>
+
+  <h3>The dark figure</h3>
+
+  <p>The first decision, reporting, has been measured. The United States runs a survey, the National Crime Victimization Survey, that asks people whether they reported to the police what happened to them. The answers, rounded and nationwide: about 75% of motor vehicle thefts are reported, about 50% of burglaries and assaults, about 55% of robberies, about 30% of thefts, about 25% of sexual assaults. Car theft is reported because insurance requires it; a stolen bicycle is not reported because nothing comes of it.</p>
+
+  <p>Divide a recorded count by its reporting rate and you have a first estimate of the number of incidents. The part that was never recorded is the <strong>dark figure</strong>. The explorable does the division for two categories at a time.</p>
+
+  <iframe class="explorable-frame" src="../explorables/records-funnel.html" height="530"
+    title="Explorable: the funnel from incidents to records, two crime types side by side" loading="lazy"></iframe>
+
+  <p class="explorable-caption">Pick two categories and drag the reporting rate. Larceny Theft and Motor Vehicle Theft are a good first pair: 294,508 and 54,817 records, and a very different share of the truth, a dark figure of about 70% against about 25%. Then try Motor Vehicle Theft against Fraud: more car thefts than frauds in the records, fewer by estimate. The ranking by records and the ranking by estimated incidents are two different objects, and only one of them is in your file.</p>
+
+  <p>The survey rates are American averages; San Francisco's are different and unknown. That is fine. The point is that the rate is neither 100% nor the same for every category, so <strong>counts across categories compare recording, not crime</strong>.</p>
+
+  <h3>Two kinds of category</h3>
+
+  <p>For some categories the idea of a reporting rate does not even apply. Nobody calls the police to report that they were in possession of drugs. Rows in <strong>Drug Offense</strong>, <strong>Prostitution</strong>, <strong>Weapons Offense</strong> and <strong>Disorderly Conduct</strong> exist because an officer was there and decided to act. Call these categories <strong>enforcement-driven</strong>, and the others <strong>victim-reported</strong>. The count of an enforcement-driven category is a count of police activity.</p>
+
+  <p>Recorded drug offenses in San Francisco went from 2,097 rows in 2021 to 6,719 in 2025, three times as many in four years. More drugs in the city, more officers in the Tenderloin, or a new policy? The rows cannot say. Every chart of this category is a chart of policing, and we return to exactly this series in week 8.</p>
+
+  <h3>The process changes under the data</h3>
+
+  <p>The process is not fixed either. In 2018 the department changed its records system; the category list changed and the data now comes as two files that do not quite match, which is week 2's problem. In 2020 a pandemic emptied the streets: fewer people outside, fewer reports, less proactive policing, and the monthly count fell from 12,102 in January to 7,771 in April. Online reporting went from 23% of rows in 2018 to 16% in 2025. And the timestamps: one row in three has an incident time ending in :00, and one in eight in :30. Nobody's theft happened at exactly nine o'clock; somebody did not know and rounded. A time series of records is always, in part, a time series of the process that produced them.</p>
+
+  <h3>Why it matters</h3>
+
+  <p>A decade ago companies sold police departments software that predicted where crime would happen next, trained on records like these. The software sent patrols where the records were dense; the patrols produced more records there. Richardson, Schultz and Crawford (2019) called the result <em>dirty data</em>: data that encodes past policing rather than crime, and that any predictor will faithfully learn. In week 8 we build that loop ourselves and watch it run.</p>
+
+  <h3>Take with you</h3>
+
+  <ul>
+    <li>A row is one code on one report. Rows are not incidents, and incidents are not crimes.</li>
+    <li>Counts across categories compare recording, not crime. Dividing by a reporting rate gives an estimate of incidents, with a dark figure attached.</li>
+    <li>Victim-reported and enforcement-driven categories exist, and a rise in each means something different.</li>
+    <li>When a series changes, first name the step in the process that could have changed instead of the world.</li>
+  </ul>
+
+  <div class="exercise">
+    <h4>1a.1 · Dark figures and rank reversals <span class="kind problems">Problems</span></h4>
+    <p>Pen and paper, no agent. Use the rounded reporting rates from the notes.</p>
+    <ol>
+    <li>In 2018–2025 the file holds 55,994 Burglary rows and 54,817 Motor Vehicle Theft rows. Estimate the number of incidents of each, and the dark figure of each as a percentage. Which category is more common in the city, as far as these numbers can tell, and by roughly what factor?</li>
+    <li>Larceny Theft has 294,508 rows and Assault 64,561. Someone writes: "theft is 4.6 times as common as assault in San Francisco." Give a better estimate of the ratio and say, in one sentence, what assumption it still rests on.</li>
+    <li>Classify each as victim-reported or enforcement-driven, one word of justification each: Robbery, Drug Offense, Missing Person, Prostitution, Weapons Offense, Fraud.</li>
+    <li>Recorded drug offenses tripled between 2021 and 2025. Write two different explanations, one about the city and one about the police, and say what extra data would tell them apart.</li>
+  </ol>
+  </div>
+
+  <div class="exercise">
+    <h4>1a.2 · First contact with the data <span class="kind lab">Lab</span></h4>
+    <p>Your agent writes the code; you check the output and read it.</p>
+    <ol>
+    <li>Download the 2018-to-present file (the <a href="../data/">data page</a> has the link) and load it with pandas. Keep only whole calendar years: 2018 through 2025.</li>
+    <li>Report the number of rows, the number of distinct incidents (<code>Incident ID</code>), the number of distinct categories, and the share of rows filed online. The page's numbers, computed on the 9 November 2026 snapshot, are 1,000,310 rows, 832,837 incidents, 49 categories and 19.9% online. Yours will differ slightly if your download is newer, because reports keep arriving for past years; the direction of every difference should be <em>up</em>. If any of your four numbers is lower than the page's, something in the cleaning is wrong.</li>
+    <li>Count rows per category and print the top ten. Larceny Theft should be first with about 294,500 rows.</li>
+    <li>For Larceny Theft, print the ten most common <code>Incident Description</code> values. One description holds more than a third of all larceny rows. Which one, and what does it say about what "theft" means in this city?</li>
+    <li>Compute the share of rows reported on the same day as the incident, using <code>Incident Datetime</code> and <code>Report Datetime</code>. The page says 62%. Then compute it for Motor Vehicle Theft alone and explain the difference in a sentence.</li>
+  </ol>
+  </div>
+
+  <h2 id="anatomy">b · The anatomy of a chart</h2>
+
+  <div class="video-pending"><p class="box-title">Video</p><p>The anatomy of a chart — to be recorded. The notes below cover the same ground.</p></div>
+
+  <p>Topic (a) asked where a row comes from. Now we draw the first chart, and before drawing it we take it apart. Every chart has the same anatomy, and once you can see it you can take any chart apart.</p>
+
+  <h3>A chart is a mapping</h3>
+
+  <p>The data is a <strong>table</strong>: rows are the things, columns are variables, and each variable is a number or a category. A <strong>mark</strong> is the geometric thing drawn for a row, or for a group of rows: a bar, a dot, a line, an area, a piece of text. A <strong>channel</strong> is a visual property of the mark that carries a value: position along x or y, length, area, angle, color hue, color lightness, shape. Making a chart means deciding which column goes to which channel of which mark. Wilke, ch. 2, calls channels <em>aesthetics</em>; Bertin called them <em>retinal variables</em>; Munzner, ch. 5, says marks and channels, and so do we. No test item turns on which word you remember.</p>
+
+  <p>This week the table is sixteen rows, the focus crimes we follow all term, each with its count of rows for 2018 to 2025. Here is the first chart, written as a mapping before it is drawn.</p>
+
+  <table class="plain">
+    <tr><th>Column</th><th>Channel</th><th>Mark</th></tr>
+    <tr><td><code>category</code> (16 names)</td><td>position along y, an ordinal scale: a name to a slot</td><td>bar, one per row</td></tr>
+    <tr><td><code>count</code> (1,025 to 294,508)</td><td>length along x, a linear scale: 0 to the maximum</td><td>the same bar</td></tr>
+    <tr><td>nothing</td><td>color: every bar the same</td><td></td></tr>
+  </table>
+
+  <p>Three lines and the chart is fully specified. In Problems 1b.1 you fill in this table for charts you have never seen.</p>
+
+  <h3>Channels are not equally good for quantities</h3>
+
+  <p>If you have a quantity, which channel should carry it? Cleveland and McGill measured in 1984 how accurately people read each one: <strong>position on a common scale</strong>, then <strong>length</strong>, then angle and slope, then area, then color lightness, and last, hue. We redo their experiment in week 4. For now, one rule: <strong>quantities go to position or length, and color is for categories.</strong> It explains why bar charts work and why pie charts mostly do not: the pie puts the quantity in angle and area, two steps down the list.</p>
+
+  <iframe class="explorable-frame" src="../explorables/marks-channels.html" height="860"
+    title="Explorable: one table, many charts, and the 16 focus crimes as small multiples" loading="lazy"></iframe>
+
+  <p class="explorable-caption">Switch the mark and the channel, then try to answer one question: Burglary has 55,994 rows and Motor Vehicle Theft 54,817, so which is bigger? Bars and dots let you see it; a pie or a strip of grays does not, with the numbers unchanged. Then set the sort to alphabetical and watch the ranking leave the chart. The D3 line under the chart changes with every click: a choice in the interface is a line of code.</p>
+
+  <h3>Decisions that are also encodings</h3>
+
+  <p>Three decisions are made in every bar chart, often by the tool's defaults, and each is an encoding.</p>
+
+  <ul>
+    <li><strong>Sorting.</strong> Sorted by count, the order carries information and the ranking can be read top to bottom. Alphabetical order carries none, unless the reader is looking a name up, which is the one case where it is right.</li>
+    <li><strong>Orientation.</strong> When the labels are words, the bars go horizontal. Nobody reads "Disorderly Conduct" rotated ninety degrees.</li>
+    <li><strong>Axis type.</strong> Linear or logarithmic; see below.</li>
+  </ul>
+
+  <h3>The log axis</h3>
+
+  <p>The sixteen counts run from Larceny Theft at 294,508 to Prostitution at 1,025, a ratio of 287. On a linear axis, fourteen of the sixteen bars sit in the bottom fifth of the chart and cannot be told apart. A <strong>log axis</strong> fixes that: each tick is ten times the last (1,000, 10,000, 100,000), so <strong>equal steps along the axis mean equal ratios</strong>, not equal differences. It is the right choice when the data spans orders of magnitude, as ours does (Wilke, ch. 3).</p>
+
+  <p>The catch: a bar on a log axis has no meaningful length. It starts wherever the axis happens to start; begin the axis at 1 instead of 1,000 and every bar changes length. So a log axis wants <strong>dots, not bars</strong>. The explorable refuses to draw bars on a log axis and says why.</p>
+
+  <h3>The theory is the code</h3>
+
+  <p>This is why the course draws in D3 rather than in a library that returns a bar chart from one call. A <strong>scale</strong> is the mapping function: a data value in, a channel value out. The <strong>join</strong> assigns one mark to each row. An <strong>attribute</strong> is the channel the mark uses. D3 (Bostock, Ogievetsky and Heer, 2011) exposes all three; most tools hide them, and the hidden parts are where charts go wrong.</p>
+
+  <pre><code class="language-js">const x = d3.scaleLinear()            // scale: count -&gt; length
+  .domain([0, d3.max(rows, d =&gt; d.count)])
+  .range([0, width]);
+const y = d3.scaleBand()              // scale: category -&gt; position
+  .domain(rows.map(d =&gt; d.category))
+  .range([0, height]).padding(0.2);
+svg.selectAll("rect").data(rows)      // join: one mark per row
+  .join("rect")
+  .attr("y", d =&gt; y(d.category))      // channel: position
+  .attr("height", y.bandwidth())
+  .attr("width", d =&gt; x(d.count));    // channel: length</code></pre>
+
+  <p>Every line is a word from the sections above. Change <code>scaleLinear</code> to <code>scaleLog</code> and <code>rect</code> to <code>circle</code>, move the count to <code>cx</code>, and you have the dot chart.</p>
+
+  <h3>Small multiples</h3>
+
+  <p>Take one chart design and repeat it: sixteen panels in a four-by-four grid, one line per focus crime, the years 2018 to 2025 along x and the count along y, the same marks and the same scales in every panel. Tufte's name for this is <strong>small multiples</strong> (Wilke, ch. 21, calls them multi-panel figures). The explorable's second view draws the grid, and the decision hiding in "the same scales" is its toggle.</p>
+
+  <p>With a <strong>shared y-axis</strong> every panel runs from 0 to about 49,000, and you compare levels: Larceny Theft fills its panel while Prostitution is a flat line on the floor. With <strong>independent y-axes</strong> you compare shapes: Prostitution went from 333 rows in 2018 to 27 in 2022, a drop by a factor of twelve that the shared axis hid. Independent axes hide something too: nobody can tell any more that one panel is 287 times another. Each hides what the other shows, so the panel must say which was chosen, in its axis labels or its caption.</p>
+
+  <h3>Take with you</h3>
+
+  <ul>
+    <li>A chart is a mapping: every column goes to a channel of a mark. Name the mark, and name the channel for each column, of any chart you meet.</li>
+    <li>Quantities go to position or length. Color is for categories.</li>
+    <li>Sorting, orientation and axis type are encodings. A log axis makes equal steps equal ratios, and wants dots, not bars.</li>
+    <li>Small multiples repeat one design. Shared axes compare levels, independent axes compare shapes, and the panel must say which.</li>
+  </ul>
+
+  <div class="exercise">
+    <h4>1b.1 · The anatomy on paper <span class="kind problems">Problems</span></h4>
+    <p>Pen and paper, no agent. The channel ranking from the notes is all you need: position on a common scale, length, angle and slope, area, lightness, hue.</p>
+    <ol>
+    <li>Three charts of the sixteen focus crimes, described in words. For each, write the mapping table: the mark, and for every column the channel that carries it. (a) A horizontal bar chart of the sixteen counts for 2018 to 2025, sorted from largest to smallest, with the category name at the left of each bar. (b) A pie chart of the same sixteen counts, each slice in its own color, with a legend of sixteen names at the side. (c) A scatter plot with one dot per focus crime, the 2018 count on the x-axis, the 2025 count on the y-axis, and the category name printed next to each dot.</li>
+    <li>The question is: "Over 2018 to 2025, did Burglary (55,994 rows) or Motor Vehicle Theft (54,817) have more records?" Which of the three charts in question 1 lets a reader answer it, and which does not? Justify each answer in one sentence that names the channel and its place in the ranking.</li>
+    <li>A colleague proposes to color the bars in chart (a) from light to dark by count and to remove the x-axis, "because the color already shows the amount." Say what the reader loses, using the ranking.</li>
+    <li>A dot chart has a log axis with the ticks 100, 1,000, 10,000 and 100,000 at equal spacing. Dot A sits exactly halfway between the 1,000 and 10,000 ticks; dot B sits exactly halfway between 10,000 and 100,000. Read both values to two significant figures and give the ratio B / A. Then: on the same axis, one bar runs from the bottom of the axis to 10,000 and another to 100,000. How many times longer is the second bar on the paper, and how many times bigger is its value? One sentence on what that tells you about bars on a log axis.</li>
+  </ol>
+  </div>
+
+  <div class="exercise">
+    <h4>1b.2 · Sixteen crimes, sixteen panels <span class="kind lab">Lab</span></h4>
+    <p>Your agent writes the code; you check the output and read it. The explorable above is the starting code if you want it.</p>
+    <ol>
+    <li>From the 2018-to-2025 DataFrame of Lab 1a.2, count rows per category per year for the sixteen focus crimes: Larceny Theft, Assault, Burglary, Motor Vehicle Theft, Fraud, Drug Offense, Missing Person, Robbery, Disorderly Conduct, Weapons Offense, Stolen Property, Arson, Traffic Collision, Vandalism, Sex Offense, Prostitution. Export a long-format CSV with the columns <code>category</code>, <code>year</code>, <code>count</code>: 16 × 8 = 128 rows.</li>
+    <li>Have the agent build a D3 page that loads the CSV with <code>d3.csv</code> and draws a 4 × 4 grid of small multiples: one panel per crime, year on x, count on y, a line with a dot at each year, the crime's name printed in the panel, and a shared y-axis for all sixteen. Read the code before you run it and find the three parts from the notes: the scales, the join, the attributes that set position.</li>
+    <li>Validate the page against three invariants computed on the 9 November 2026 snapshot. The sixteen totals sum to 620,583. Larceny Theft peaks in 2018, with 48,975 rows. The panel with the smallest total is Prostitution, with 1,025 rows. If your download is newer, the sum and the peak will be slightly higher, never lower; if the peak year or the smallest panel differ, something in the counting is wrong.</li>
+    <li>Add a switch between a shared y-axis and an independent y-axis per panel, and make the panel say which is in use. Then write two sentences: one naming a crime whose movement became visible when you switched to independent axes, and one naming what became invisible. Put the two sentences and the chart in your group's notes; they are the seed of this week's portfolio post.</li>
+  </ol>
+  </div>
+
+  <h2 id="honest">c · The honest chart</h2>
+
+  <div class="video-pending"><p class="box-title">Video</p><p>The honest chart — to be recorded. The notes below cover the same ground.</p></div>
+
+  <p>Topic (b) took a chart apart. This one asks whether a chart can lie when every number in it is correct. It can, and the lie can be measured.</p>
+
+  <p>Take the series we will use throughout: police report rows per year in San Francisco, 2018 to 2025. It starts at 147,464 and ends at 95,992, a drop of about a third. Drawn as bars with the y-axis from zero, the chart says exactly that. Drawn with the y-axis from 90,000, the 2018 bar towers and the 2025 bar has nearly vanished. Same eight numbers, two stories.</p>
+
+  <h3>Bars start at zero</h3>
+
+  <p>A bar encodes a value by its <strong>length</strong> from a baseline. If the baseline is not zero, the length is not the value, and the bar has lost its one job. A line or a dot encodes by <strong>position</strong>, so its axis may start where the data lives. The axis range then sets the apparent size of every change, and the chart owes the reader a visible, labeled axis. So a truncated bar chart is a lie, and a truncated line chart is a choice the reader must be able to see.</p>
+
+  <h3>The lie factor</h3>
+
+  <p>Tufte, <em>VDQI</em> ch. 2, calls this the lie factor. Define the size of an effect as the change relative to the starting value, and measure it twice: once in the data, once on the drawing, in millimeters or pixels of bar height.</p>
+
+  <p>$$\text{lie factor} = \frac{\text{size of effect shown in the graphic}}{\text{size of effect in the data}}, \qquad \text{size of effect} = \frac{\text{second value} - \text{first value}}{\text{first value}}$$</p>
+
+  <p>An honest chart has a lie factor between 0.95 and 1.05. Anything else is a distortion, and the number says how large. For the two charts above:</p>
+
+  <table class="plain">
+    <tr><th>Yearly totals, 2018 → 2025</th><th>2018</th><th>2025</th><th>Effect</th></tr>
+    <tr><td>In the data (rows)</td><td>147,464</td><td>95,992</td><td>−34.9%</td></tr>
+    <tr><td>Bar heights, axis from 90,000</td><td>57,464</td><td>5,992</td><td>−89.6%</td></tr>
+    <tr><td>Lie factor</td><td></td><td></td><td>89.6 ÷ 34.9 ≈ <strong>2.57</strong></td></tr>
+  </table>
+
+  <p>Both effects are negative, so the ratio of their magnitudes is what we report. The chart with the axis from 90,000 shows a drop two and a half times the one in the data. It is a number you can compute with a ruler, and a number to put in a critique instead of an opinion.</p>
+
+  <iframe class="explorable-frame" src="../explorables/lie-factor.html" height="950"
+    title="Explorable: the lie factor, live" loading="lazy"></iframe>
+
+  <p class="explorable-caption">Pick the yearly totals or any of the 16 focus crimes, as bars or as a line. Drag the axis start up to 90,000 and watch the lie factor pass 2.5. Switch to a line and the readout becomes an apparent slope, because a line chart is judged by position, not length.</p>
+
+  <h3>Proportional ink</h3>
+
+  <p>Wilke, ch. 17, calls it the principle of proportional ink: the amount of ink used to show a value should be proportional to the value.</p>
+
+  <ul>
+    <li><strong>Truncated bars.</strong> The ink below the cut is missing, so the bars compare the wrong lengths.</li>
+    <li><strong>Bars on a log axis.</strong> Equal lengths now mean equal ratios, not equal amounts. Dots on a log axis are fine, because they encode by position; bars are not.</li>
+    <li><strong>3-D bars.</strong> Perspective inflates the front row and shrinks the back; the ink no longer tracks the value.</li>
+    <li><strong>Bubbles scaled by radius.</strong> Double the radius and the area quadruples. Scale the <strong>area</strong> to the value, which means the radius goes as the square root.</li>
+  </ul>
+
+  <p>Larceny Theft has 294,508 rows in 2018–2025 and Motor Vehicle Theft 54,817, a ratio of 5.4. A bubble whose radius is 5.4 times larger has 29 times the area.</p>
+
+  <h3>Aspect ratio and time window</h3>
+
+  <p>Two more ways to change the story without touching a number. The yearly series in a tall, narrow panel is a cliff; in a wide, flat panel it is a plateau. Cleveland, <em>The Elements of Graphing Data</em>, gives the rule of thumb: choose the aspect ratio so that the slopes you care about sit near 45°, where the eye judges them best.</p>
+
+  <p>The window does the same. Monthly records went from 12,102 in January 2020 to 7,771 in April 2020. Show only 2020 and 2021 and the pandemic dip is the entire chart. Show 2018 to 2025 and it is a dip inside a longer decline. Both charts are true. What you owe the reader is to say which window you chose, and why.</p>
+
+  <h3>Two y-axes</h3>
+
+  <p>A dual-axis chart lets the author choose two scales, and so choose where two lines cross and where they track. Drug Offense rows went from 2,097 in 2021 to 6,719 in 2025 while all records went from 125,184 to 95,992; two axes can make those lines parallel, crossing or diverging at will. Refuse it. Two panels say the same thing honestly, and so does indexing both series to a common base year: with 2021 = 100, drug offenses stand at 320 in 2025 and all records at 77. Wilke, ch. 29, gives the same warning.</p>
+
+  <h3>Honesty is also words</h3>
+
+  <p>The axis label carries units: "police report rows per year," not "count." The caption carries the source and its date: SFPD incident reports, data.sf.gov, snapshot 9 November 2026. And it says what is counted: in this course, "police records (SFPD), 2018–2025," never "crime." A chart that does not say what it counts is not yet honest, however good its baseline. Monmonier, <em>How to Lie with Maps</em>, ch. 1, makes the same argument for maps; it returns in week 5.</p>
+
+  <h3>Take with you</h3>
+
+  <ul>
+    <li>A bar is a length from zero; start the axis anywhere else and the bar lies. A line may start where the data lives, but must show its range.</li>
+    <li>Lie factor = graphic effect ÷ data effect. Honest is 0.95 to 1.05. It is a number: compute it.</li>
+    <li>Ink in proportion to value: no truncated or 3-D bars, no bars on a log axis, bubbles scaled by area.</li>
+    <li>Aspect ratio, window and a second y-axis change the story with no change in the numbers. Say what you chose, and write what is counted, in what units, from where.</li>
+  </ul>
+
+  <div class="exercise">
+    <h4>1c.1 · Lie factors by hand <span class="kind problems">Problems</span></h4>
+    <p>Pen and paper, no agent. Size of effect = (second − first) ÷ first; lie factor = graphic effect ÷ data effect; honest is 0.95 to 1.05.</p>
+    <ol>
+    <li>Motor Vehicle Theft rows: 5,280 in 2018 and 8,985 in 2023. A bar chart draws them 4 mm and 57 mm tall. Compute the data effect, the graphic effect and the lie factor, and say whether the chart is honest. Where does the y-axis of that chart start?</li>
+    <li>Burglary rows: 7,074 in 2018 and 4,594 in 2025. A bar chart draws them 50 mm and 32 mm tall. Compute the lie factor and judge the chart.</li>
+    <li>Redraw the chart of item 1 honestly, by hand, with the 2023 bar 60 mm tall. How tall is the 2018 bar? Write the axis label and a one-line caption that says what is counted and where the numbers come from.</li>
+    <li>In 2018–2025 Larceny Theft has 294,508 rows and Motor Vehicle Theft 54,817. A bubble chart draws the Larceny Theft circle with a radius 5.4 times that of the Motor Vehicle Theft circle. How many times larger is its area? What radius ratio would be honest, and which principle says so?</li>
+    <li>Someone plots Drug Offense rows (2,097 in 2021, 6,719 in 2025) and all rows (125,184 in 2021, 95,992 in 2025) on two y-axes, scaled so the two lines cross in 2023. Say in one sentence why the crossing means nothing. Then index both series to 2021 = 100 and give the two 2025 values, which is the honest version.</li>
+  </ol>
+  </div>
+
+  <div class="exercise">
+    <h4>1c.2 · Draw it twice <span class="kind lab">Lab</span></h4>
+    <p>Your agent writes the code; you decide what is honest and check the number. Start from the small multiples of Lab 1b.2 and the explorable's code (<code>docs/explorables/lie-factor.js</code> on the course site), which already measures drawn heights.</p>
+    <ol>
+    <li>Pick one of the 16 focus crimes. Have the agent produce two D3 bar charts of its yearly rows, 2018–2025, from the same data. The dishonest one uses any combination of a y-axis that starts just below the minimum, a tall narrow aspect ratio, and a window that starts or ends at a convenient year. The honest one has a zero baseline, a sensible aspect ratio, the whole window, labeled axes with units, and a caption that names the source and says "police records," not "crime."</li>
+    <li>Compute the lie factor of the dishonest chart from the drawn pixel heights of its first and last bars, and print it as that chart's caption, with the formula. Check your code first on the page's example: the yearly totals (147,464 in 2018, 95,992 in 2025) with the axis starting at 90,000 must give a lie factor of about 2.57. For Larceny Theft (48,975 → 20,590) with the axis starting at 20,000 the lie factor is about 1.69.</li>
+    <li>Write three sentences under the pair: what the dishonest chart invites the reader to believe, what the honest chart says, and which single choice did most of the work.</li>
+    <li>Both charts go on the group site, side by side, drawn by D3 in the page itself.</li>
+  </ol>
+  </div>
+
+  <div class="exercise">
+    <h4>1c.3 · A cut axis in the wild <span class="kind critique">Critique</span></h4>
+    <p>Find a published bar chart with a truncated y-axis: in a newspaper, a magazine, or on a government or company dashboard, from the last two years. Screenshot it, with the source and date visible or noted. Measure the first and last bars in millimeters or pixels, read the two values off the chart or its source, and compute the lie factor. Redraw the chart honestly in D3 with a zero baseline, units on the axis and a caption that says what is counted and where the data comes from. In 150 words: what did the original invite the reader to believe, what does the honest version say, and did the surrounding text rely on the exaggeration? Include the link and the screenshot.</p>
+  </div>
+
+  <h2 id="check">Check your Labs</h2>
+
+  <p>This is an experiment, new this year. On DTU Learn there is a short quiz called <em>Week 1 Lab check</em>, with three questions, one for each Lab. Each question asks for a number that your own code can produce in a minute: a share, a count, a lie factor. The quiz draws the category at random, so your neighbor gets a different question. Answers are checked with a small tolerance, because your download may be newer than mine. You can try as often as you like. When you get at least two of the three right, a page opens on Learn with what the Labs were meant to show you. The quiz is not graded. It is there so you can find out whether your numbers are right without waiting for anyone.</p>
+
+  <h2 id="portfolio">Portfolio post 1</h2>
+
+  <div class="exercise">
+    <h4>1.P · Your site, with one chart <span class="kind portfolio">Portfolio</span></h4>
+    <p>Every week your group publishes a post on its own GitHub Pages site: the week's tools on the crime data, taken as far as you and your agent can take them. The brief is open on purpose, because the point is to find out what you can build. A post has at least one D3 figure and about a hundred words: what the figure shows, what it does not, and one thing you learned making it. This week the post is the site itself.</p>
+    <ol>
+    <li>Create a public repository, switch on GitHub Pages, and put a plain <code>index.html</code> there with the group's name and the three of you.</li>
+    <li>Add one chart from this week's Labs, drawn by D3 in the page itself (not a screenshot), with its data source and the caption the honest chart owes its reader.</li>
+    <li>Hand in the link on DTU Learn before next Tuesday.</li>
+    <li>Post the link in your group's Teams channel too, and leave one constructive comment on another group's site.</li>
+  </ol>
+    <p>We record that the post was made, not how polished it is. A group that tried something interesting gets a minute at the start of the next session.</p>
+  </div>
+
+  <section class="band band-essentials">
+
+  <h2 id="essentials" class="essentials">Essentials</h2>
+
+  <p>The definitions and the skills of this week, in one place, topic by topic. The test boxes list what Test 1 can ask from this week. You will do it on paper, closed book, and any formula you need is printed on the test paper; you are never asked to write one from memory. If you can do everything in the three boxes with a pen, you are ready for this week's share of Test 1.</p>
+
+  <h3>a · Records, not crimes</h3>
+
+  <dl class="defs">
+    <dt>Record (row)</dt>
+    <dd>one incident code on one police report. The SF file has 1,000,310 rows and 832,837 incidents for 2018–2025: rows ≠ incidents ≠ crimes.</dd>
+    <dt>Data-generating process</dt>
+    <dd>the chain of decisions that turns an event into a row: reported → recorded → coded → published. Each step can change the count with no change in the world.</dd>
+    <dt>Reporting rate</dt>
+    <dd>the share of incidents of a type that are reported to the police. Measured by victim surveys; roughly 75% for motor vehicle theft, 50% for burglary and assault, 30% for theft, 25% for sexual assault (US-wide, rounded).</dd>
+    <dt>Dark figure</dt>
+    <dd>the incidents that were never recorded: estimated incidents minus recorded count. Estimated incidents = recorded count ÷ reporting rate.</dd>
+    <dt>Victim-reported category</dt>
+    <dd>a category whose rows exist because someone reported an event (theft, burglary, assault). Its count depends on the reporting rate.</dd>
+    <dt>Enforcement-driven category</dt>
+    <dd>a category with no victim who reports (drug offenses, prostitution, weapons possession, disorderly conduct). Its count measures police activity, and a rise can mean more enforcement rather than more offenses.</dd>
+    <dt>Report lag</dt>
+    <dd>the time between the incident and the report. 62% of SF rows are reported the same day; 5% more than 30 days later.</dd>
+  </dl>
+
+  <div class="on-the-test">
+    <p class="box-title">On Test 1 · from topic a</p>
+    <ul>
+    <li>Given a recorded count and a reporting rate, estimate the number of incidents and the dark figure.</li>
+    <li>Explain why the recorded counts of two categories cannot be compared as amounts of crime, and say what would make them comparable.</li>
+    <li>Classify a named category as victim-reported or enforcement-driven and say what a rise in its count can mean.</li>
+    <li>Name two steps between an event and a row at which the count can change, with one real reason each.</li>
+    <li>Say what a row in the SF file is a record of, and why rows, incidents and crimes are three different counts.</li>
+    <li>Spot the flaw in a short, possibly AI-written claim that reads a change in records as a change in crime.</li>
+  </ul>
+  </div>
+
+  <h3>b · The anatomy of a chart</h3>
+
+  <dl class="defs">
+    <dt>Mark</dt>
+    <dd>the geometric thing drawn for a row, or for a group of rows: a bar, a dot, a line, an area, a piece of text. In the focus-crime bar chart the mark is a bar, one per category.</dd>
+    <dt>Channel</dt>
+    <dd>a visual property of a mark that carries one column's value: position along x or y, length, area, angle, color hue, color lightness, shape. Position on a common scale and length are read most accurately; angle, area, lightness and hue less so (Cleveland and McGill), so quantities go to position or length and color goes to categories.</dd>
+    <dt>Scale</dt>
+    <dd>the function that maps a data value to a channel value: linear, logarithmic, ordinal (a category to a slot), or a color scale. In D3 the scale is one line, <code>d3.scaleLinear().domain([0, max]).range([0, width])</code>, and the theory is the code.</dd>
+    <dt>Data join</dt>
+    <dd>the assignment of one mark to each row of the table. <code>svg.selectAll("rect").data(rows).join("rect")</code> draws exactly as many bars as there are rows.</dd>
+    <dt>Sorting as encoding</dt>
+    <dd>the order of the marks is itself a channel: sorted by value, the order carries the ranking; sorted alphabetically, it carries none. Alphabetical is right only when the reader is looking a name up.</dd>
+    <dt>Log axis</dt>
+    <dd>an axis on which equal steps mean equal ratios (1,000, 10,000, 100,000), for data that spans orders of magnitude. The sixteen focus crimes span 1,025 to 294,508, a ratio of 287; bars on a log axis have no meaningful length, so a log axis wants dots.</dd>
+    <dt>Small multiples</dt>
+    <dd>one chart design repeated across panels with the same marks and scales, one panel per group (Tufte's term). The 16 focus crimes as a 4 × 4 grid of yearly lines, 2018 to 2025.</dd>
+    <dt>Shared vs independent axes</dt>
+    <dd>in small multiples, one y-scale for every panel versus a y-scale fitted to each panel. Shared compares levels and flattens the small panels; independent compares shapes and hides that one panel is 287 times another; the panel must say which was chosen.</dd>
+  </dl>
+
+  <div class="on-the-test">
+    <p class="box-title">On Test 1 · from topic b</p>
+    <ul>
+    <li>Given a small table and a chart of it, name the mark (the thing drawn per row) and say which column each channel (position, length, color, and so on) encodes.</li>
+    <li>Given a chart, say which channel carries the quantity and whether a more accurately read channel exists, justified with the printed ranking.</li>
+    <li>Say what sorting by value adds to a bar chart, and name the one case in which alphabetical order is right anyway.</li>
+    <li>Read two values off a log axis (equal steps are equal ratios), and say what a bar drawn on a log axis gets wrong.</li>
+    <li>For a set of small multiples (one design repeated across panels), say what shared axes let you compare, what independent axes let you compare, and what each hides.</li>
+    <li>Spot the flaw in a short, possibly AI-written description of a chart that confuses the thing drawn with the property that carries the value, or reads a shade of gray as an exact number.</li>
+  </ul>
+  </div>
+
+  <h3>c · The honest chart</h3>
+
+  <dl class="defs">
+    <dt>Baseline</dt>
+    <dd>the value a bar's length is measured from. For bars it must be zero, because a bar encodes by length. Lines and dots encode by position, so their axis may start where the data lives, provided the range is visible and labeled.</dd>
+    <dt>Lie factor</dt>
+    <dd>the size of the effect shown in the graphic divided by the size of the effect in the data, where size of effect = (second value − first value) ÷ first value. $\text{lie factor} = \dfrac{\text{graphic effect}}{\text{data effect}}$, both measured first-to-last: in the data as values, on the drawing as bar heights in mm or px. Honest: 0.95 to 1.05. Example: 147,464 → 95,992 rows is −34.9%; drawn above an axis at 90,000 the bars are 57,464 and 5,992 units, −89.6%; lie factor ≈ 2.57.</dd>
+    <dt>Proportional ink</dt>
+    <dd>the amount of ink that shows a value is proportional to the value. Rules out truncated bars, bars on a log axis, 3-D bars, and bubbles scaled by radius (a radius doubled is an area quadrupled; scale the area).</dd>
+    <dt>Aspect ratio</dt>
+    <dd>the width-to-height proportion of the plotting panel. Tall and narrow makes a slope a cliff; wide and flat makes it a plateau. Rule of thumb: bank the slopes that matter to about 45°.</dd>
+    <dt>Time window</dt>
+    <dd>the first and last date shown. 2020–2021 alone makes the pandemic dip the whole story; 2018–2025 makes it a dip. State the window and the reason for it.</dd>
+    <dt>Dual axis</dt>
+    <dd>two y-scales in one panel. The author can make any two series cross or track anywhere. Refused in this course; use two panels or index both series to a base year (= 100).</dd>
+    <dt>The caption's duties</dt>
+    <dd>units on the axes, the source and its date, and what is counted. Here: "police report rows per year," "SFPD incident reports, data.sf.gov, snapshot 9 Nov 2026," "police records (SFPD), 2018–2025," never "crime."</dd>
+  </dl>
+
+  <div class="on-the-test">
+    <p class="box-title">On Test 1 · from topic c</p>
+    <ul>
+    <li>Given two data values and the two drawn bar heights, compute the lie factor and say whether the chart is honest. The formula and the 0.95–1.05 band are printed on the paper.</li>
+    <li>Explain why a truncated axis is a lie on a bar chart and may be acceptable on a line chart, and say what the line chart then owes the reader.</li>
+    <li>State the principle of proportional ink in your own words and apply it to a bubble chart scaled by radius or to a 3-D bar chart.</li>
+    <li>Given one series at two aspect ratios, or in two time windows, say what each presentation emphasizes and what it hides.</li>
+    <li>Say why a dual-axis chart is refused and name one honest alternative.</li>
+    <li>Spot the flaw in a short, possibly AI-written description of a chart that claims a doubling the data does not support.</li>
+  </ul>
+  </div>
+
+  </section>
+
+  <h2 id="sources">Sources</h2>
+
+  <div class="sources">
+    <p class="box-title">This week drew on</p>
+    <ul>
+    <li>Richardson, Schultz & Crawford, <a href="https://www.nyulawreview.org/online-features/dirty-data-bad-predictions-how-civil-rights-violations-impact-police-data-predictive-policing-systems-and-justice/" target="_blank" rel="noopener"><em>Dirty Data, Bad Predictions</em></a>, NYU Law Review Online 94 (2019). Topic (a).</li>
+    <li>Bureau of Justice Statistics, <a href="https://bjs.ojp.gov/" target="_blank" rel="noopener"><em>Criminal Victimization</em></a> (the National Crime Victimization Survey), the table of reporting rates by crime type. Topic (a).</li>
+    <li>SF Open Data, the dataset pages for <a href="https://data.sf.gov/d/wg3w-h783" target="_blank" rel="noopener">2018 to present</a> and <a href="https://data.sf.gov/d/tmnf-yvry" target="_blank" rel="noopener">2003 to May 2018</a>. Topic (a).</li>
+    <li>Claus Wilke, <a href="https://clauswilke.com/dataviz/" target="_blank" rel="noopener"><em>Fundamentals of Data Visualization</em></a> (2019), chapters 2, 3, 6, 17 and 21. Topics (b) and (c). Free online.</li>
+    <li>Tamara Munzner, <em>Visualization Analysis and Design</em> (2014), chapter 5, for the words <em>mark</em> and <em>channel</em>. Topic (b).</li>
+    <li>Cleveland & McGill, <em>Graphical Perception</em> (1984), for the ranking of channels. Topic (b).</li>
+    <li>Edward Tufte, <em>The Visual Display of Quantitative Information</em> (1983), chapter 2 <em>Graphical Integrity</em>, for the lie factor, and chapter 9 for small multiples. Topics (b) and (c).</li>
+    <li>Bostock, Ogievetsky & Heer, <a href="https://vis.stanford.edu/papers/d3" target="_blank" rel="noopener"><em>D3: Data-Driven Documents</em></a> (2011). Topic (b).</li>
+  </ul>
+  </div>
+
+  <h2 id="further">Extra for the curious</h2>
+
+  <p>The exercises above are the week. Everything below is extra, and none of it is on the test.</p>
+
+  <div class="callout" id="headline">
+    <p class="box-title">A headline about crime</p>
+    <p>Find a news item from the last year that reports a change in crime in a city, sourced to police statistics. A headline with a percentage is ideal. Name the categories involved and classify them as victim-reported or enforcement-driven. List two steps in the data-generating process that could produce the reported change with no change in the world. Then say what one extra number would make the headline more credible.</p>
+  </div>
+
+  <div class="callout" id="predpol">
+    <p class="box-title">The predictive-policing story, told longer</p>
+    <p>The LAPD dropped PredPol in 2020 after an inspector general's audit; Santa Cruz banned predictive policing the same year. ProPublica's <a href="https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing" target="_blank" rel="noopener"><em>Machine Bias</em></a> (2016) is the investigation that made algorithmic bias a public issue, and it returns in week 8.</p>
+  </div>
+
+  <div class="callout" id="dark-figure">
+    <p class="box-title">The dark figure, at book length</p>
+    <p>Criminologists have argued about the dark figure since the 1960s. The short version for a data analyst: every count is a count of a process, and the National Crime Victimization Survey exists because somebody decided to measure the process directly.</p>
+  </div>
+
+  <p><a href="../index.html#weeks">← All weeks</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>02806 Social Data Analysis and Visualization · Technical University of Denmark</span>
+    <span>Sune Lehmann · <a href="mailto:sljo@dtu.dk">sljo@dtu.dk</a></span>
+    <span>Content <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a></span>
+  </div>
+</footer>
+
+<script defer src="../js/toc.js"></script>
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false},
+    {left: '\\[', right: '\\]', display: true},
+    {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
+</body>
+</html>

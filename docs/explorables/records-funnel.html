@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorable · Records, not crimes: the funnel</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="explore.css">
+<style>
+  /* the two crime menus in the control row */
+  select { font: inherit; color: var(--text-primary); background: var(--surface-1);
+           border: 1px solid var(--baseline); border-radius: 7px; padding: 3px 8px; max-width: 220px; }
+  .controls .swatch { width: 12px; height: 12px; display: inline-block; border-radius: 2px; }
+  .legend .swatch.block { width: 14px; height: 10px; border-radius: 2px; }
+  .legend .swatch.hatch {
+    background: repeating-linear-gradient(45deg, var(--text-muted) 0 1px, transparent 1px 4px);
+  }
+  .legend .swatch.wash { background: var(--text-muted); opacity: 0.25; }
+
+  /* per-side sliders sit inside the panel, above its chart. The two panels share grid
+     rows (subgrid), so a hint that wraps on one side never pushes that chart lower than
+     the other; browsers without subgrid fall back to the reserved two-line hint. */
+  .panels { grid-template-rows: auto auto auto; }
+  .panel { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .panel h2 { display: flex; align-items: center; gap: 8px; }
+  .panel h2 .swatch { width: 10px; height: 10px; display: inline-block; border-radius: 2px; }
+  .sliders { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
+  .sliders label {
+    display: grid; grid-template-columns: 10.8em 1fr 3.2em; align-items: center; gap: 8px;
+    color: var(--text-secondary); font-size: 13px;
+  }
+  .sliders input[type="range"] { width: 100%; min-width: 80px; }
+  .sliders .val { font-variant-numeric: tabular-nums; color: var(--text-primary); text-align: right; }
+  .sliders label[hidden] { display: none; }
+  /* two lines reserved so a wrapped note never pushes one chart below the other */
+  .hint { font-size: 12px; color: var(--text-muted); line-height: 1.4; min-height: 2.8em; }
+  .hint[hidden] { display: none; }
+
+  svg.chart.funnel { height: 196px; }
+
+  /* readout: four tiles + one full-width sentence */
+  .readout .tile .label { display: flex; align-items: center; gap: 6px; }
+  .readout .tile .label .swatch { width: 9px; height: 9px; display: inline-block; border-radius: 2px; }
+  .readout .sentence { flex-basis: 100%; font-size: 14px; color: var(--text-secondary); line-height: 1.45; }
+  .readout .sentence b { color: var(--text-primary); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- one control row: the two crime types being compared -->
+<div class="controls">
+  <label><span class="swatch" style="background: var(--series-1)"></span>Side A
+    <select id="sel-a" aria-label="crime type, side A"></select>
+  </label>
+  <label><span class="swatch" style="background: var(--series-2)"></span>Side B
+    <select id="sel-b" aria-label="crime type, side B"></select>
+  </label>
+</div>
+<div class="legend">
+  <span class="key"><span class="swatch block" style="background: var(--text-secondary)"></span>recorded (in the data)</span>
+  <span class="key"><span class="swatch block wash"></span>reported but never recorded</span>
+  <span class="key"><span class="swatch block hatch"></span>dark figure: never reported</span>
+</div>
+
+<!-- two sides, one shared x scale (the same domain in both charts) -->
+<div class="panels">
+  <div class="panel" id="panel-a">
+    <h2><span class="swatch" style="background: var(--series-1)"></span><span class="title">A</span></h2>
+    <div class="sliders">
+      <label class="reporting">reporting rate
+        <input type="range" min="5" max="100" step="1" value="30" aria-label="reporting rate, side A">
+        <span class="val">30%</span>
+      </label>
+      <label class="enforcement" hidden>enforcement intensity
+        <input type="range" min="0.5" max="2" step="0.05" value="1" aria-label="enforcement intensity, side A">
+        <span class="val">1.00×</span>
+      </label>
+      <label class="recording">recording rate
+        <input type="range" min="10" max="100" step="1" value="100" aria-label="recording rate, side A">
+        <span class="val">100%</span>
+      </label>
+      <div class="hint"></div>
+    </div>
+    <svg class="chart funnel"></svg>
+  </div>
+  <div class="panel" id="panel-b">
+    <h2><span class="swatch" style="background: var(--series-2)"></span><span class="title">B</span></h2>
+    <div class="sliders">
+      <label class="reporting">reporting rate
+        <input type="range" min="5" max="100" step="1" value="75" aria-label="reporting rate, side B">
+        <span class="val">75%</span>
+      </label>
+      <label class="enforcement" hidden>enforcement intensity
+        <input type="range" min="0.5" max="2" step="0.05" value="1" aria-label="enforcement intensity, side B">
+        <span class="val">1.00×</span>
+      </label>
+      <label class="recording">recording rate
+        <input type="range" min="10" max="100" step="1" value="100" aria-label="recording rate, side B">
+        <span class="val">100%</span>
+      </label>
+      <div class="hint"></div>
+    </div>
+    <svg class="chart funnel"></svg>
+  </div>
+</div>
+
+<div class="readout">
+  <div class="tile"><div class="label"><span class="swatch" style="background: var(--series-1)"></span>Estimated incidents — A</div><div class="value" id="r-est-a">–</div></div>
+  <div class="tile"><div class="label"><span class="swatch" style="background: var(--series-2)"></span>Estimated incidents — B</div><div class="value" id="r-est-b">–</div></div>
+  <div class="tile"><div class="label"><span class="swatch" style="background: var(--series-1)"></span>Dark figure — A</div><div class="value" id="r-dark-a">–</div></div>
+  <div class="tile"><div class="label"><span class="swatch" style="background: var(--series-2)"></span>Dark figure — B</div><div class="value" id="r-dark-b">–</div></div>
+  <div class="sentence" id="r-sentence">Loading the 2018–2025 counts…</div>
+</div>
+
+<script src="../vendor/d3.v7.min.js"></script>
+<script src="vizkit.js"></script>
+<script src="records-funnel.js"></script>
+</body>
+</html>

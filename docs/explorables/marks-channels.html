@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorable · Marks and channels: one table, many charts</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="explore.css">
+<style>
+  /* this explorable's own chrome; everything shared lives in explore.css */
+  .panels { grid-template-columns: 1fr; }
+  .panels > .panel { min-width: 0; }               /* a wide <pre> must not widen the column */
+  .view[hidden], .controls label[hidden] { display: none; }
+  .controls .viewseg { margin-right: 6px; }
+  .controls .viewseg button { font-weight: 600; }
+  .seg button:disabled { color: var(--text-muted); cursor: not-allowed; opacity: 0.55; }
+  .controls label.inert { opacity: 0.45; pointer-events: none; }
+  svg.chart { height: auto; }                      /* the JS sets the height per state */
+  svg.chart.hoverable { cursor: crosshair; }
+
+  .note {
+    font-size: 12.5px; color: var(--text-secondary); margin: 2px 0 8px; min-height: 16px;
+  }
+  .note strong { color: var(--accent); font-weight: 600; }
+
+  /* the live D3 block: the current UI choice, written as the code it is */
+  pre.code {
+    margin: 10px 0 0; padding: 10px 12px; overflow-x: auto;
+    background: var(--page); border: 1px solid var(--grid);
+    font: 12px/1.5 ui-monospace, "IBM Plex Mono", Menlo, Consolas, monospace;
+    color: var(--text-primary); tab-size: 2;
+  }
+  pre.code .cm { color: var(--text-muted); }
+  pre.code .hl { color: var(--accent); }
+  .codehead {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-muted); margin: 12px 0 0;
+  }
+
+  /* chart text */
+  .cat { font-size: 12px; fill: var(--text-secondary); }
+  .num { font-size: 12px; fill: var(--text-primary); font-variant-numeric: tabular-nums; }
+  .num.mono { font-family: ui-monospace, "IBM Plex Mono", Menlo, monospace; font-size: 13px; }
+  .small { font-size: 10.5px; fill: var(--text-muted); }
+  .paneltitle { font-size: 11.5px; font-weight: 600; fill: var(--text-secondary); }
+  .hoverline { stroke: var(--baseline); stroke-width: 1; }
+  .leader { stroke: var(--baseline); stroke-width: 1; fill: none; }
+  .hit { fill: transparent; }
+  .mark:hover, .hit:hover + .mark, .row:hover .mark { opacity: 0.8; }
+
+  .tip {
+    position: fixed; pointer-events: none; display: none; z-index: 2;
+    background: var(--page); border: 1px solid var(--border);
+    padding: 4px 8px; font-size: 12.5px; color: var(--text-primary); white-space: nowrap;
+  }
+  .tip .v { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tip .nm { color: var(--text-secondary); margin-left: 6px; }
+
+  .readout .tile .sub { font-size: 12px; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <!-- which view -->
+  <span class="seg viewseg" id="view-seg">
+    <button data-v="one" class="on">One table, many charts</button><button data-v="grid">Small multiples</button>
+  </span>
+
+  <!-- view 1 controls -->
+  <label data-view="one">mark
+    <span class="seg" id="mark-seg">
+      <button data-v="bar" class="on">bar</button><button data-v="dot">dot</button><button data-v="text">text</button><button data-v="cell">cell</button><button data-v="wedge">wedge</button>
+    </span>
+  </label>
+  <label data-view="one">channel
+    <span class="seg" id="chan-seg">
+      <button data-v="length" class="on">length or position</button><button data-v="area">area</button><button data-v="lightness">lightness</button><button data-v="angle">angle</button>
+    </span>
+  </label>
+  <label data-view="one">sort
+    <span class="seg" id="sort-seg">
+      <button data-v="count" class="on">by count</button><button data-v="alpha">alphabetical</button>
+    </span>
+  </label>
+  <label data-view="one" id="axis-label">axis
+    <span class="seg" id="axis-seg">
+      <button data-v="linear" class="on">linear</button><button data-v="log">log</button>
+    </span>
+  </label>
+
+  <!-- view 2 controls -->
+  <label data-view="grid" hidden>y-axis
+    <span class="seg" id="y-seg">
+      <button data-v="shared" class="on">shared</button><button data-v="independent">independent</button>
+    </span>
+  </label>
+</div>
+
+<div class="panels">
+  <!-- VIEW 1: the 16 focus-crime totals, one table, the chart you choose -->
+  <div class="panel view" id="view-one">
+    <h2 id="title-one">16 focus crimes, 2018–2025 · bars, sorted by count</h2>
+    <div class="note" id="note-one"></div>
+    <svg class="chart" id="chart-one"></svg>
+    <div class="codehead">The same choice, as D3</div>
+    <pre class="code" id="code-one"></pre>
+  </div>
+
+  <!-- VIEW 2: the 16 focus crimes as yearly lines, 4 × 4 -->
+  <div class="panel view" id="view-grid" hidden>
+    <h2 id="title-grid">16 focus crimes, reports per year · shared y-axis</h2>
+    <div class="note" id="note-grid"></div>
+    <svg class="chart hoverable" id="chart-grid"></svg>
+  </div>
+</div>
+
+<div class="readout">
+  <div class="tile"><div class="label">Largest focus crime</div><div class="value" id="ro-max">–</div><div class="sub" id="ro-max-sub"></div></div>
+  <div class="tile"><div class="label">Smallest focus crime</div><div class="value" id="ro-min">–</div><div class="sub" id="ro-min-sub"></div></div>
+  <div class="tile"><div class="label">Largest / smallest</div><div class="value" id="ro-ratio">–</div><div class="sub">orders of magnitude apart</div></div>
+  <div class="tile" id="ro-year-tile" hidden><div class="label">Hovered year, all 16</div><div class="value" id="ro-year">–</div><div class="sub" id="ro-year-sub">move over a panel</div></div>
+</div>
+
+<div class="tip" id="tip"><span class="v"></span><span class="nm"></span></div>
+
+<script src="../vendor/d3.v7.min.js"></script>
+<script src="vizkit.js"></script>
+<script src="marks-channels.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- GENERATED from content/data/index.md — edit the .md and rerun ./generate.py; do not hand-edit. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data — 02806</title>
+<meta name="description" content="The San Francisco Police Department incident reports used throughout 02806, where to get them, and what a row is.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script data-goatcounter="https://suneman.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="brand" href="../index.html">02806</a>
+  <a href="../index.html#weeks">Weeks</a>
+  <a href="../index.html#overview">Overview</a>
+  <a href="../index.html#tests">Tests</a>
+  <a href="../data/">Data</a>
+</nav>
+
+<nav class="page-toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  <ol>
+    <li><a href="#one-dataset-all-term">One dataset, all term</a></li>
+    <li><a href="#getting-the-2018-to-present-file">Getting the 2018-to-present file</a></li>
+    <li><a href="#what-a-row-is">What a row is</a></li>
+    <li><a href="#your-own-copy">Your own copy</a></li>
+  </ol>
+</nav>
+
+<main class="wrap">
+
+  <h1>The data</h1>
+
+  <h2 id="one-dataset-all-term">One dataset, all term</h2>
+
+  <p>Every week of this course works on the same data: the San Francisco Police Department's incident reports, published by the city on <a href="https://data.sf.gov/" target="_blank" rel="noopener">SF Open Data</a>. There are two files, because the department changed its reporting system in 2018.</p>
+
+  <table class="plain">
+    <tr><th>File</th><th>Covers</th><th>Rows (9 Nov 2026)</th><th>Source</th></tr>
+    <tr><td>Incident reports, 2018 to present</td><td>1 Jan 2018 → today, updated daily</td><td>1,080,735</td><td><a href="https://data.sf.gov/d/wg3w-h783" target="_blank" rel="noopener">data.sf.gov/d/wg3w-h783</a></td></tr>
+    <tr><td>Incident reports, historical 2003 to May 2018</td><td>1 Jan 2003 → 15 May 2018, frozen</td><td>2,071,736</td><td><a href="https://data.sf.gov/d/tmnf-yvry" target="_blank" rel="noopener">data.sf.gov/d/tmnf-yvry</a></td></tr>
+  </table>
+
+  <p>Week 1 uses only the first file. Week 2 joins the two, which is harder than it sounds, and from then on you work on your own merged table.</p>
+
+  <h2 id="getting-the-2018-to-present-file">Getting the 2018-to-present file</h2>
+
+  <p>Download the full CSV from the dataset page (the <strong>Export</strong> button, CSV), or fetch it directly:</p>
+
+  <pre><code>https://data.sf.gov/api/views/wg3w-h783/rows.csv?accessType=DOWNLOAD</code></pre>
+
+  <p>It is about 440 MB. Load it with pandas and keep the columns you need; the page for week 1 says which. The file grows every day, so <strong>write down the date you downloaded it</strong>, and keep only whole calendar years when you count by year.</p>
+
+  <h2 id="what-a-row-is">What a row is</h2>
+
+  <p>A row is one incident <strong>code</strong> on one police <strong>report</strong>. One incident can carry several codes and so several rows; one report can be filed by an officer or, for some categories, online by the person reporting. Coordinates are moved to the nearest intersection or block. Week 1, topic (a) is about exactly this: a row is a record, not a crime.</p>
+
+  <p>The dataset's own documentation is on its <a href="https://data.sf.gov/d/wg3w-h783" target="_blank" rel="noopener">SF Open Data page</a>. Read it once.</p>
+
+  <h2 id="your-own-copy">Your own copy</h2>
+
+  <p>There is no course-prepared file. You download the data yourself, you clean it yourself, and in week 2 you build your own merged table from the two files and keep it for the rest of the term. That table is your dataset, and knowing exactly how it was made is part of the point. The numbers printed on the week pages were computed on a snapshot taken on 9 November 2026; yours will be slightly larger, never smaller, because reports keep arriving for past years.</p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>02806 Social Data Analysis and Visualization · Technical University of Denmark</span>
+    <span>Sune Lehmann · <a href="mailto:sljo@dtu.dk">sljo@dtu.dk</a></span>
+    <span>Content <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a></span>
+  </div>
+</footer>
+
+<script defer src="../js/toc.js"></script>
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false},
+    {left: '\\[', right: '\\]', display: true},
+    {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
+</body>
+</html>

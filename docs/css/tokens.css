@@ -1,0 +1,101 @@
+/* 02806 — shared design tokens (site + explorables). Drawn from the DTU design
+   guide (designguide.dtu.dk/colours): corporate red #990000, navy #030F4F,
+   grey #DADADA and the secondary set; flat, high contrast, no gradients or
+   shadows. "DTU-inspired, not strict" (Sune, 9 Nov 2026).
+   Light is the default; dark follows prefers-color-scheme. */
+
+:root {
+  /* surfaces & ink */
+  --page:           #ffffff;
+  --surface-1:      #f4f4f4;
+  --text-primary:   #000000;
+  --text-secondary: #333333;
+  --text-muted:     #6b6b6b;
+  --grid:           #dadada;          /* DTU grey */
+  --baseline:       #9a9a9a;
+  --border:         #000000;
+
+  /* essentials band — DTU navy, light ink; the same in both modes */
+  --essentials-bg:     #030f4f;
+  --essentials-ink:    #ffffff;
+  --essentials-ink-2:  #d7dbea;
+  --essentials-muted:  #9aa3c7;
+  --essentials-accent: #f6d04d;       /* DTU yellow, the only warm note on navy */
+  --essentials-wash:   rgba(255, 255, 255, 0.08);
+  --essentials-grid:   rgba(255, 255, 255, 0.22);
+
+  /* site accent — DTU corporate red: links, rules, attention. Never a data series. */
+  --accent:         #990000;
+  --accent-wash:    #f7eaea;
+  --navy:           #030f4f;
+
+  /* data series: DTU blue + DTU orange (a CVD-safe pair), then green, purple */
+  --series-1:       #2f3eea;
+  --series-2:       #fc7634;
+  --series-3:       #008835;
+  --series-4:       #79238e;
+  --series-1-wash:  rgba(47, 62, 234, 0.10);
+  --series-2-wash:  rgba(252, 118, 52, 0.12);
+
+  /* categorical palette — the DTU secondary set, slot order fixed and non-spectral.
+     Validated 2026-11-09 with the dataviz six-checks (light on #ffffff, dark on #18181b):
+     all pass; orange and yellow are below 3:1 on white and the yellow↔red / red↔green
+     pairs sit in the 6–8 CVD band, so identity is NEVER color alone — direct labels
+     or position grouping always accompany a categorical color. Six slots; a seventh
+     series folds into "Other" or becomes small multiples. */
+  --cat-1: #2f3eea;   /* DTU blue */
+  --cat-2: #fc7634;   /* DTU orange */
+  --cat-3: #79238e;   /* DTU purple */
+  --cat-4: #008835;   /* DTU green */
+  --cat-5: #e83f48;   /* DTU red */
+  --cat-6: #b89a1f;   /* DTU yellow, darkened for ink contrast on white */
+
+  /* exercise kinds */
+  --kind-problems:  #030f4f;
+  --kind-lab:       #008835;
+  --kind-critique:  #79238e;
+  --kind-portfolio: #990000;
+  --kind-problems-wash:  #e6e8f1;
+  --kind-lab-wash:       #e3f1e8;
+  --kind-critique-wash:  #efe5f2;
+  --kind-portfolio-wash: #f7eaea;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page:           #0b0b0d;
+    --surface-1:      #18181b;
+    --text-primary:   #ffffff;
+    --text-secondary: #d4d4d4;
+    --text-muted:     #8f8f8f;
+    --grid:           #2c2c30;
+    --baseline:       #4a4a50;
+    --border:         #ffffff;
+
+    --accent:         #e05a5a;
+    --accent-wash:    #2a1414;
+
+    --series-1:       #6f7bff;
+    --series-2:       #e86a2a;
+    --series-3:       #1f9a4f;
+    --series-4:       #b06cc6;
+    --series-1-wash:  rgba(111, 123, 255, 0.16);
+    --series-2-wash:  rgba(232, 106, 42, 0.16);
+
+    --cat-1: #6f7bff;
+    --cat-2: #e86a2a;
+    --cat-3: #b06cc6;
+    --cat-4: #1f9a4f;
+    --cat-5: #e8606a;
+    --cat-6: #b08f1a;
+
+    --kind-problems:  #a9b4ea;
+    --kind-lab:       #4cc47a;
+    --kind-critique:  #c88bdb;
+    --kind-portfolio: #ff7a7a;
+    --kind-problems-wash:  #1a1e33;
+    --kind-lab-wash:       #122619;
+    --kind-critique-wash:  #26192b;
+    --kind-portfolio-wash: #2a1414;
+  }
+}

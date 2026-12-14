@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- GENERATED from content/index.md — edit the .md and rerun ./generate.py; do not hand-edit. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02806 Social Data Analysis and Visualization</title>
+<meta name="description" content="DTU course 02806, spring 2027. Data analysis and visualization on the San Francisco police records, in D3, with two in-class tests and a narrative-website project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script data-goatcounter="https://suneman.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="brand" href="index.html">02806</a>
+  <a href="#weeks">Weeks</a>
+  <a href="#overview">Overview</a>
+  <a href="#groups">Groups</a>
+  <a href="#tests">Tests</a>
+  <a href="#project">Project</a>
+  <a href="data/">Data</a>
+</nav>
+
+
+
+<main class="wrap">
+
+  <h1>02806 Social Data Analysis and Visualization</h1>
+
+  <h2 id="how">How this course works</h2>
+
+  <p>Every week has the same shape. At 9:00 I open with half an hour of questions on last week and the one idea of the day. Then you work through the week's page: two or three short topics, each a video, an interactive figure, and a compact list of what to learn, followed by exercises of three kinds. Nothing is assigned reading. Everything the tests ask is on the page, and the books and papers the page draws on are credited where they are used.</p>
+
+  <div class="card-row">
+    <div class="card">
+      <h3><span class="kind problems">Problems</span></h3>
+      <p>Pen and paper, no agent. The concepts, calculations and readings of charts that the two tests draw from.</p>
+    </div>
+    <div class="card">
+      <h3><span class="kind lab">Lab</span></h3>
+      <p>Agent-built analysis and a D3 figure on the crime data. You direct the work, then you check the result against a number the page gives you, and you interpret it.</p>
+    </div>
+    <div class="card">
+      <h3><span class="kind critique">Critique</span></h3>
+      <p>Read a published chart, map or data story and judge it, in writing, with the week's concepts. One a week, after the last topic. Design and ethics live here.</p>
+    </div>
+  </div>
+
+  <p>Each week closes with a <strong>portfolio post</strong> on your group's site: the week's tools on the crime data, taken as far as you and your agent can take them. You hand in the link on DTU Learn. We record that the post was made, not how polished it is, and by week 8 your project site exists and D3 is routine.</p>
+
+  <h2 id="weeks">The weeks</h2>
+
+  <p>One dataset all term: the San Francisco Police Department's incident reports, 2003 to today. The thread through the eight weeks is one question: what does a police record measure?</p>
+
+  <div class="weeks">
+    <a class="week-card live" href="weeks/week1.html"><span class="num">Week 1</span>
+      <span class="title">Records, not crimes</span><br><span class="status">live</span></a>
+    <a class="week-card soon" href=""><span class="num">Week 2</span>
+      <span class="title">Time</span><br><span class="status">coming</span></a>
+    <a class="week-card soon" href=""><span class="num">Week 3</span>
+      <span class="title">Distributions</span><br><span class="status">coming</span></a>
+    <a class="week-card soon" href=""><span class="num">Week 4</span>
+      <span class="title">Relationships</span><br><span class="status">coming</span></a>
+    <a class="week-card soon" href=""><span class="num">Week 5</span>
+      <span class="title">Space</span><br><span class="status">coming</span></a>
+    <a class="week-card soon" href=""><span class="num">Week 6</span>
+      <span class="title">Perception, color, interaction</span><br><span class="status">coming</span></a>
+    <a class="week-card soon" href=""><span class="num">Week 7</span>
+      <span class="title">Narrative</span><br><span class="status">coming</span></a>
+    <a class="week-card soon" href=""><span class="num">Week 8</span>
+      <span class="title">Bias, fairness, equity</span><br><span class="status">coming</span></a>
+  </div>
+
+  <h2 id="overview">Course overview</h2>
+
+  <p>Tuesdays 9:00–13:00, 2 February to 4 May 2027. No session on 23 March (Easter) or 11 May (Thursday schedule).</p>
+
+  <table class="plain">
+    <tr><th>Date</th><th>Session</th><th>What</th></tr>
+    <tr><td>2 Feb</td><td>1</td><td>Week 1 · Records, not crimes. Course intro, groups, the rules.</td></tr>
+    <tr><td>9 Feb</td><td>2</td><td>Week 2 · Time</td></tr>
+    <tr><td>16 Feb</td><td>3</td><td>Week 3 · Distributions</td></tr>
+    <tr><td>23 Feb</td><td>4</td><td>Week 4 · Relationships</td></tr>
+    <tr><td>2 Mar</td><td>5</td><td><strong>Test 1</strong> (weeks 1–4, one hour, 9:15), then week 5 · Space</td></tr>
+    <tr><td>9 Mar</td><td>6</td><td>Week 6 · Perception, color, interaction</td></tr>
+    <tr><td>16 Mar</td><td>7</td><td>Week 7 · Narrative</td></tr>
+    <tr><td>30 Mar</td><td>8</td><td>Week 8 · Bias, fairness, equity. Project kickoff in the afternoon.</td></tr>
+    <tr><td>6 Apr</td><td>9</td><td><strong>Test 2</strong> (weeks 5–8, one hour, 9:15), then project workshop</td></tr>
+    <tr><td>13 Apr</td><td>10</td><td>Pitch session: three slides, three minutes per group</td></tr>
+    <tr><td>20 Apr</td><td>11</td><td>Project workshop</td></tr>
+    <tr><td>27 Apr</td><td>12</td><td>Project workshop</td></tr>
+    <tr><td>4 May</td><td>13</td><td>Presentation day. Sites frozen Friday 30 April 23:59.</td></tr>
+  </table>
+
+  <h2 id="groups">Groups</h2>
+
+  <p>Groups of three, formed in week 1 and kept for the term. The portfolio site is the group's; the project is the group's.</p>
+
+  <h2 id="tests">The two tests</h2>
+
+  <p>Two in-class tests, closed book, pen and paper, one hour each: 2 March on weeks 1–4 and 6 April on weeks 5–8. Each week's page ends with the exact list of what the test can ask from that week, and any formula you need is printed on the paper. No calculator: the numbers are chosen so the arithmetic can be done by hand.</p>
+
+  <h2 id="project">The project</h2>
+
+  <p>A narrative website with your own analysis of a dataset you choose, built in D3, plus a two-page note on methods and on how you used AI. A pitch in week 10 and a presentation on 4 May. Details follow in week 7.</p>
+
+  <h2 id="grading">Grading</h2>
+
+  <p>Test 1, Test 2 and the project are each scored 0–3 and mapped holistically to the Danish scale. The weekly portfolio posts are handed in on DTU Learn and count as done or not done; their quality does not enter the grade. You need your posts handed in to present the project.</p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>02806 Social Data Analysis and Visualization · Technical University of Denmark</span>
+    <span>Sune Lehmann · <a href="mailto:sljo@dtu.dk">sljo@dtu.dk</a></span>
+    <span>Content <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a></span>
+  </div>
+</footer>
+
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false},
+    {left: '\\[', right: '\\]', display: true},
+    {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
+</body>
+</html>
