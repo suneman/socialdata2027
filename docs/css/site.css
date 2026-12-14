@@ -208,3 +208,12 @@ h2 { scroll-margin-top: 24px; }
 dl.defs { margin: 24px 0 8px; }
 dl.defs dt { font-weight: 600; color: var(--essentials-ink); font-family: "Inter", system-ui, sans-serif; font-size: 16px; }
 dl.defs dd { margin: 2px 0 14px; font-size: 16.5px; }
+
+/* ---------- data-drawn section dividers (js/dividers.js) ---------- */
+
+svg.divider {
+  display: block; width: 100%; height: 20px; margin: 3.6em 0 0; overflow: visible;
+  clip-path: inset(-4px 100% -4px 0); transition: clip-path 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+svg.divider.in { clip-path: inset(-4px -4px -4px 0); }
+h2.has-divider { border-top: 0; padding-top: 0; margin-top: 0.7em; }
