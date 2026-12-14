@@ -35,7 +35,12 @@ body {
 .site-nav a { color: var(--text-secondary); text-decoration: none; }
 .site-nav a:hover { color: var(--accent); }
 .site-nav .dtu { margin-left: auto; line-height: 0; }
-.site-nav .dtu img { height: 44px; width: auto; display: block; }
+/* the logo is a mask filled with the accent color, so it follows light and dark mode */
+.site-nav .dtu-mark {
+  display: block; height: 44px; width: 30px; background: var(--accent);
+  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;   /* the image itself is set inline (path depends on page depth) */
+}
 
 footer {
   margin-top: 96px; padding: 28px 24px 48px;
@@ -217,3 +222,10 @@ svg.divider {
 }
 svg.divider.in { clip-path: inset(-4px -4px -4px 0); }
 h2.has-divider { border-top: 0; padding-top: 0; margin-top: 0.7em; }
+
+/* front page weeks list: a small mark per week (week N = the Nth year of the data, 26 two-week ticks) */
+.weeks.has-marks .week-card { grid-template-columns: 90px 1fr 104px 60px; }
+.weeks.has-marks .week-card .status { text-align: right; }
+svg.week-mark { width: 104px; height: 14px; align-self: center; overflow: visible; }
+.week-card.soon svg.week-mark { opacity: 0.7; }
+@media (max-width: 560px) { .weeks.has-marks .week-card { grid-template-columns: 70px 1fr 60px; } svg.week-mark { display: none; } }

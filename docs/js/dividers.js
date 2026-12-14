@@ -73,6 +73,22 @@
       var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
       }, { rootMargin: "0px 0px -8% 0px" }) : null;
+      // front page: a small mark on each week's line. Week N gets the Nth year of the data, as 26 two-week ticks.
+      var years = Object.keys(d.daily), list = document.querySelector(".weeks");
+      Array.prototype.forEach.call(document.querySelectorAll(".weeks .week-card"), function (card, i) {
+        var y = years[i % years.length], days = d.daily[y], wk = [];
+        for (var w = 0; w < 26; w++) wk.push(days.slice(w * 14, w * 14 + 14).reduce(function (p, q) { return p + q; }, 0));
+        var v = norm(wk), svg = el("svg", { "class": "week-mark", viewBox: "0 0 104 14", role: "img" }), a = "", r = "";
+        v.n.forEach(function (x, j) {
+          var len = 1.5 + x * 11, seg = "M" + (j * 4 + 2) + " " + ((14 - len) / 2).toFixed(1) + "v" + len.toFixed(1);
+          if (j === v.imax) r = seg; else a += seg;
+        });
+        el("path", ink({ d: a, "stroke-width": 1.5, opacity: 0.85 }), svg);
+        el("path", ink({ d: r, "stroke-width": 1.5, stroke: "var(--accent)" }), svg);
+        el("title", {}, svg).textContent = y + ", two weeks per tick";
+        card.insertBefore(svg, card.querySelector(".status"));
+        list.classList.add("has-marks");
+      });
       heads.forEach(function (h) {
         var seed = hash(page + "#" + h.id), k = seed % KINDS.length;
         if (k === last) k = (k + 1) % KINDS.length;
