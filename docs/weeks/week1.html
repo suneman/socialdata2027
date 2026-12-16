@@ -36,7 +36,7 @@
     <li><a href="#check">Check your Labs</a></li>
     <li><a href="#portfolio">Portfolio post 1</a></li>
     <li><a href="#essentials">Essentials</a></li>
-    <li><a href="#sources">Sources</a></li>
+    <li><a href="#show-notes">Show notes</a></li>
     <li><a href="#further">Extra for the curious</a></li>
   </ol>
 </nav>
@@ -75,15 +75,16 @@
   <table class="plain">
     <tr><th>2018–2025, the 2018-to-present file</th><th></th></tr>
     <tr><td>Rows</td><td>1,000,310</td></tr>
-    <tr><td>Distinct incidents</td><td>832,837</td></tr>
-    <tr><td>Incidents that are a single row</td><td>70%</td></tr>
-    <tr><td>Rows that belong to a multi-row incident</td><td>30%</td></tr>
+    <tr><td>Distinct reports (<code>Incident ID</code>)</td><td>832,837</td></tr>
+    <tr><td>Distinct cases (<code>Incident Number</code>)</td><td>716,997</td></tr>
+    <tr><td>Reports that are a single row</td><td>85%</td></tr>
+    <tr><td>Rows that belong to a report with more than one code</td><td>30%</td></tr>
     <tr><td>Rows filed online by the reporting person</td><td>20%</td></tr>
     <tr><td>Rows reported on the day of the incident</td><td>62%</td></tr>
     <tr><td>Rows reported more than 30 days after</td><td>5%</td></tr>
   </table>
 
-  <p>So the unit of a row is <strong>one incident code on one report</strong>. When you count rows per year you are counting codes, not incidents and not crimes. Which count is the right one depends on the question, and the dataset's own documentation says which columns identify an incident (<code>Incident ID</code>) and a report (<code>Incident Number</code>). Read it once.</p>
+  <p>So the unit of a row is <strong>one incident code on one report</strong>. When you count rows per year you are counting codes, not incidents and not crimes. A report can also get a follow-up report later (a supplement), with a new <code>Incident ID</code> and the same <code>Incident Number</code>, which is why there are fewer cases than reports. Which count is the right one depends on the question, and the dataset's own documentation says which columns identify a report (<code>Incident ID</code>) and a case (<code>Incident Number</code>). Read it once.</p>
 
   <h3>The dark figure</h3>
 
@@ -94,7 +95,7 @@
   <iframe class="explorable-frame" src="../explorables/records-funnel.html" height="530"
     title="Explorable: the funnel from incidents to records, two crime types side by side" loading="lazy"></iframe>
 
-  <p class="explorable-caption">Pick two categories and drag the reporting rate. Larceny Theft and Motor Vehicle Theft are a good first pair: 294,508 and 54,817 records, and a very different share of the truth, a dark figure of about 70% against about 25%. Then try Motor Vehicle Theft against Fraud: more car thefts than frauds in the records, fewer by estimate. The ranking by records and the ranking by estimated incidents are two different objects, and only one of them is in your file.</p>
+  <p class="explorable-caption">Pick two categories and drag the reporting rate. Burglary and Motor Vehicle Theft are a good first pair: 55,994 and 54,817 records, almost the same, and a very different share of the truth, a dark figure of about 50% against about 25%. Then try Motor Vehicle Theft against Fraud: more car thefts than frauds in the records, fewer by estimate. The ranking by records and the ranking by estimated incidents are two different objects, and only one of them is in your file.</p>
 
   <p>The survey rates are American averages; San Francisco's are different and unknown. That is fine. The point is that the rate is neither 100% nor the same for every category, so <strong>counts across categories compare recording, not crime</strong>.</p>
 
@@ -137,7 +138,7 @@
     <p>Your agent writes the code; you check the output and read it.</p>
     <ol>
     <li>Download the 2018-to-present file (the <a href="../data/">data page</a> has the link) and load it with pandas. Keep only whole calendar years: 2018 through 2025.</li>
-    <li>Report the number of rows, the number of distinct incidents (<code>Incident ID</code>), the number of distinct categories, and the share of rows filed online. The page's numbers, computed on the 9 November 2026 snapshot, are 1,000,310 rows, 832,837 incidents, 49 categories and 19.9% online. Yours will differ slightly if your download is newer, because reports keep arriving for past years; the direction of every difference should be <em>up</em>. If any of your four numbers is lower than the page's, something in the cleaning is wrong.</li>
+    <li>Report the number of rows, the number of distinct reports (<code>Incident ID</code>), the number of distinct categories, and the share of rows filed online. The page's numbers, computed on the 9 November 2026 snapshot, are 1,000,310 rows, 832,837 reports, 49 categories and 19.9% online. Yours will differ slightly if your download is newer, because reports keep arriving for past years; the direction of every difference should be <em>up</em>. If any of your four numbers is lower than the page's, something in the cleaning is wrong.</li>
     <li>Count rows per category and print the top ten. Larceny Theft should be first with about 294,500 rows.</li>
     <li>For Larceny Theft, print the ten most common <code>Incident Description</code> values. One description holds more than a third of all larceny rows. Which one, and what does it say about what "theft" means in this city?</li>
     <li>Compute the share of rows reported on the same day as the incident, using <code>Incident Datetime</code> and <code>Report Datetime</code>. The page says 62%. Then compute it for Motor Vehicle Theft alone and explain the difference in a sentence.</li>
@@ -371,7 +372,7 @@ svg.selectAll("rect").data(rows)      // join: one mark per row
 
   <dl class="defs">
     <dt>Record (row)</dt>
-    <dd>one incident code on one police report. The SF file has 1,000,310 rows and 832,837 incidents for 2018–2025: rows ≠ incidents ≠ crimes.</dd>
+    <dd>one incident code on one police report. The SF file has 1,000,310 rows, 832,837 reports and 716,997 cases for 2018–2025: rows ≠ incidents ≠ crimes.</dd>
     <dt>Data-generating process</dt>
     <dd>the chain of decisions that turns an event into a row: reported → recorded → coded → published. Each step can change the count with no change in the world.</dd>
     <dt>Reporting rate</dt>
@@ -464,7 +465,7 @@ svg.selectAll("rect").data(rows)      // join: one mark per row
 
   </section>
 
-  <h2 id="sources">Sources</h2>
+  <h2 id="show-notes">Show notes</h2>
 
   <div class="sources">
     <p class="box-title">This week drew on</p>

@@ -42,14 +42,16 @@ body {
   -webkit-mask-position: center; mask-position: center;   /* the image itself is set inline (path depends on page depth) */
 }
 
+/* a solid block of DTU corporate red, edge to edge, white text: the footer of www.dtu.dk (Sune, 16 Dec 2026).
+   The red is the same in light and dark mode, so it is written out here and not taken from --accent. */
 footer {
-  margin-top: 96px; padding: 28px 24px 48px;
-  border-top: 1px solid var(--grid);
-  color: var(--text-muted); font-size: 14px;
+  margin-top: 96px; padding: 40px 24px 56px;
+  background: #990000;
+  color: #ffffff; font-size: 14px;
   font-family: "Inter", system-ui, sans-serif;
 }
 footer .wrap { display: flex; gap: 24px; flex-wrap: wrap; }
-footer a { color: var(--text-secondary); }
+footer a { color: #ffffff; text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------- type ---------- */
 

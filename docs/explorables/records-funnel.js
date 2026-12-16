@@ -66,7 +66,7 @@
   // pair in the URL: records-funnel.html?a=Drug%20Offense&b=Fraud
   const QUERY = new URLSearchParams(location.search);
   const pick = (k, fallback) => (FOCUS.includes(QUERY.get(k)) ? QUERY.get(k) : fallback);
-  const DEFAULTS = { a: pick("a", "Larceny Theft"), b: pick("b", "Motor Vehicle Theft") };
+  const DEFAULTS = { a: pick("a", "Burglary"), b: pick("b", "Motor Vehicle Theft") };
 
   // Chart geometry (px): three rows per side, each a small label above a thin bar.
   const ROW_PITCH = 50, BAR_H = 22, LABEL_DY = 10, BAR_DY = 16, GAP = 2, ROUND = 4;
